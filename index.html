@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeLens AI | Code Explanation Tool</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091212'/%3E%3Cpath d='M18 24 10 32l8 8' fill='none' stroke='%2357e0b0' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m46 24 8 8-8 8' fill='none' stroke='%23f8c14d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='m37 15-10 34' fill='none' stroke='%23f7f8f2' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="A streaming AI code explanation tool for junior developers, reviewers, and learners."
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header" aria-label="Application header">
+        <a class="brand" href="/" aria-label="CodeLens AI home">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span>CodeLens AI</span>
+        </a>
+        <div class="status-pill" id="api-status">Local fallback ready</div>
+      </header>
+
+      <section class="workspace" aria-label="Code explanation workspace">
+        <form class="editor-pane" id="explain-form">
+          <div class="pane-heading">
+            <div>
+              <p class="eyebrow">Input</p>
+              <h1>Paste code. Get the why.</h1>
+            </div>
+            <button class="icon-button" type="button" id="sample-button" aria-label="Load sample code" title="Load sample code">
+              <span aria-hidden="true">{} </span>
+            </button>
+          </div>
+
+          <div class="controls" aria-label="Explanation options">
+            <label>
+              <span>Language</span>
+              <select id="language" name="language">
+                <option>JavaScript</option>
+                <option>TypeScript</option>
+                <option>Python</option>
+                <option>Java</option>
+                <option>C++</option>
+                <option>Go</option>
+                <option>Rust</option>
+                <option>SQL</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <fieldset>
+              <legend>Depth</legend>
+              <label>
+                <input type="radio" name="depth" value="beginner" checked />
+                <span>Beginner</span>
+              </label>
+              <label>
+                <input type="radio" name="depth" value="senior" />
+                <span>Senior</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <label class="code-editor">
+            <span class="sr-only">Code snippet</span>
+            <textarea
+              id="code"
+              name="code"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="Paste a function, class, query, or algorithm here..."
+            ></textarea>
+          </label>
+
+          <div class="action-row">
+            <button class="primary-button" type="submit">Explain Code</button>
+            <button class="secondary-button" type="button" id="clear-button">Clear</button>
+          </div>
+        </form>
+
+        <section class="output-pane" aria-live="polite" aria-label="Generated explanation">
+          <div class="pane-heading compact">
+            <div>
+              <p class="eyebrow">Explanation</p>
+              <h2 id="output-title">Ready when you are.</h2>
+            </div>
+            <div class="loader" id="loader" aria-hidden="true"></div>
+          </div>
+          <article class="markdown-output empty" id="output">
+            <p>
+              Your explanation will stream here with a high-level summary,
+              sequential breakdown, complexity notes, and possible edge cases.
+            </p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
